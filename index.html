@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Calculadora</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <!-- Header -->
+  <header class="app-header">
+    <div class="title">Calculadora</div>
+    <div class="app-meta" id="appMeta"></div>
+  </header>
+
+  <!-- Abas de modo -->
+  <nav class="tabs">
+    <button class="tab active" data-mode="standard">Padrão</button>
+    <button class="tab" data-mode="scientific">Científico</button>
+  </nav>
+
+  <!-- Área do display -->
+  <section class="display-area">
+    <div class="memory-strip">
+      <div class="mem-buttons">
+        <button class="mem" data-mem="MC" title="Limpar memória">MC</button>
+        <button class="mem" data-mem="MR" title="Recuperar memória">MR</button>
+        <button class="mem" data-mem="Mplus" title="Somar à memória">M+</button>
+        <button class="mem" data-mem="Mminus" title="Subtrair da memória">M−</button>
+        <button class="mem" data-mem="MS" title="Salvar na memória">MS</button>
+        <button class="mem" id="showMem" title="Ver memória">M</button>
+      </div>
+    </div>
+
+    <input id="calcDisplay" class="display" type="text" inputmode="decimal" autocomplete="off" value="0"/>
+    <div class="small-display" id="smallDisplay">&nbsp;</div>
+
+    <!-- Lista de memória -->
+    <div class="memory-panel" id="memoryPanel" hidden>
+      <div class="memory-header">
+        <span>Memória</span>
+        <button id="clearMemory" class="clear-memory">Limpar tudo</button>
+      </div>
+      <ul id="memoryList"></ul>
+    </div>
+  </section>
+
+  <!-- Teclado PADRÃO -->
+  <section class="keys" id="keys-standard">
+    <button data-action="percent">%</button>
+    <button data-action="ce">CE</button>
+    <button data-action="clear">C</button>
+    <button data-action="back">⌫</button>
+
+    <button data-fn="reciprocal">1/x</button>
+    <button data-fn="square">x²</button>
+    <button data-fn="cube">x³</button>
+    <button data-op="divide">÷</button>
+
+    <button data-num="7">7</button>
+    <button data-num="8">8</button>
+    <button data-num="9">9</button>
+    <button data-op="multiply">×</button>
+
+    <button data-num="4">4</button>
+    <button data-num="5">5</button>
+    <button data-num="6">6</button>
+    <button data-op="minus">−</button>
+
+    <button data-num="1">1</button>
+    <button data-num="2">2</button>
+    <button data-num="3">3</button>
+    <button data-op="plus">+</button>
+
+    <button data-action="negate">±</button>
+    <button data-num="0">0</button>
+    <button data-action="dot">.</button>
+    <button class="equals" data-action="equals">=</button>
+  </section>
+
+  <!-- Teclado CIENTÍFICO -->
+  <section class="keys" id="keys-scientific" hidden>
+    <button data-action="percent">%</button>
+    <button data-action="ce">CE</button>
+    <button data-action="clear">C</button>
+    <button data-action="back">⌫</button>
+
+    <button data-fn="reciprocal">1/x</button>
+    <button data-fn="square">x²</button>
+    <button data-fn="cube">x³</button>
+    <button data-op="divide">÷</button>
+
+    <button data-fn="sqrt">√</button>
+    <button data-fn="cbrt">∛</button>
+    <button data-op="power">xʸ</button>
+    <button data-op="multiply">×</button>
+
+    <button data-fn="sin">sin</button>
+    <button data-fn="cos">cos</button>
+    <button data-fn="tan">tan</button>
+    <button data-op="minus">−</button>
+
+    <button data-fn="ln">ln</button>
+    <button data-fn="log">log</button>
+    <button data-fn="exp">exp</button>
+    <button data-op="plus">+</button>
+
+    <button data-const="pi">π</button>
+    <button data-const="e">e</button>
+    <button data-fn="fact">x!</button>
+    <button data-action="equals" class="equals">=</button>
+
+    <button data-action="negate">±</button>
+    <button data-num="0">0</button>
+    <button data-action="dot">.</button>
+    <button data-paren="(">(</button>
+    <button data-num="1">1</button>
+    <button data-num="2">2</button>
+    <button data-num="3">3</button>
+    <button data-paren=")">)</button>
+    <button data-num="4">4</button>
+    <button data-num="5">5</button>
+    <button data-num="6">6</button>
+    <button data-op="powerCaret">^</button>
+    <button data-num="7">7</button>
+    <button data-num="8">8</button>
+    <button data-num="9">9</button>
+  </section>
+
+  <!-- Histórico -->
+  <section class="history">
+    <div class="history-header">
+      <span>Histórico</span>
+      <button id="clearHistory" class="clear-history">Limpar</button>
+    </div>
+    <ul id="historyList"></ul>
+  </section>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
